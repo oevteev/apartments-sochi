@@ -235,29 +235,6 @@ ${message ? `\n💬 *Сообщение:*\n${message.trim()}` : ""}
       const NOTISEND_API_KEY = Deno.env.get("NOTISEND_API_KEY");
 
       if (NOTISEND_API_KEY) {
-        // Check Notisend account balance first
-        console.log("Checking Notisend account balance...");
-        try {
-          const balanceResponse = await fetch("https://api.notisend.ru/v1/email/balance", {
-            method: "GET",
-            headers: {
-              "Content-Type": "application/json",
-              Authorization: `Bearer ${NOTISEND_API_KEY}`,
-            },
-          });
-          const balanceData = await balanceResponse.json();
-          console.log("Notisend balance check:", JSON.stringify(balanceData));
-          
-          if (!balanceResponse.ok) {
-            console.error("Notisend balance check failed:", {
-              status: balanceResponse.status,
-              statusText: balanceResponse.statusText,
-              data: balanceData
-            });
-          }
-        } catch (balanceError) {
-          console.error("Failed to check Notisend balance:", balanceError);
-        }
 
         let emailSubject: string;
         const esc = (v: string) =>
