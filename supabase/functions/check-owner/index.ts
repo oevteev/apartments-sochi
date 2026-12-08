@@ -21,7 +21,7 @@ serve(async (req) => {
 
     const isOwner = visitorIp === ownerIp;
 
-    console.log(`Check owner: visitor=${visitorIp}, isOwner=${isOwner}`);
+    console.log(`Check owner: isOwner=${isOwner}`);
 
     return new Response(
       JSON.stringify({ isOwner }),
