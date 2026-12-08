@@ -260,17 +260,22 @@ ${message ? `\n💬 *Сообщение:*\n${message.trim()}` : ""}
         }
 
         let emailSubject: string;
+        const esc = (v: string) =>
+          v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+        const sName = esc(name.trim());
+        const sPhone = esc(phone.trim());
+        const sMessage = message ? esc(message.trim()).replace(/\n/g, "<br>") : "";
         let emailBody: string;
 
         if (formType === "booking") {
           emailSubject = "Запрос информации по аренде";
-          emailBody = `Запрос информации по аренде от ${name.trim()}, телефон ${phone.trim()}, свяжитесь для уточнения деталей по указанному телефону.`;
+          emailBody = `Запрос информации по аренде от ${sName}, телефон ${sPhone}, свяжитесь для уточнения деталей по указанному телефону.`;
         } else if (formType === "quick-contact") {
           emailSubject = "Запрос информации с сайта бронирования";
-          emailBody = `Сообщение от ${name.trim()}, телефон ${phone.trim()}.${message ? `<br><br>Сообщение: ${message.trim()}` : ""}`;
+          emailBody = `Сообщение от ${sName}, телефон ${sPhone}.${message ? `<br><br>Сообщение: ${sMessage}` : ""}`;
         } else {
           emailSubject = "Запрос информации с сайта бронирования (контакты)";
-          emailBody = `Сообщение от ${name.trim()}, телефон ${phone.trim()}.${message ? `<br><br>Сообщение: ${message.trim()}` : ""}`;
+          emailBody = `Сообщение от ${sName}, телефон ${sPhone}.${message ? `<br><br>Сообщение: ${sMessage}` : ""}`;
         }
 
         const recipients = ["arendaapartmentsochi@ya.ru", "oevt@mail.ru"];
