@@ -3,7 +3,7 @@ import Layout from "@/components/layout/Layout";
 import SEO from "@/components/SEO";
 import StructuredData from "@/components/StructuredData";
 import BookingForm from "@/components/BookingForm";
-import RealtyCalendarWidget from "@/components/RealtyCalendarWidget";
+import HotelPmsWidget from "@/components/HotelPmsWidget";
 import HeroSlider from "@/components/HeroSlider";
 import {
   Shield,
@@ -290,7 +290,7 @@ const Index = () => {
             </p>
           </div>
           <div className="max-w-4xl mx-auto">
-            <RealtyCalendarWidget mode="search" />
+            <HotelPmsWidget />
           </div>
         </div>
       </section>

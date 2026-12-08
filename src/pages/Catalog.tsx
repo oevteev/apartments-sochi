@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import Layout from "@/components/layout/Layout";
-import RealtyCalendarWidget from "@/components/RealtyCalendarWidget";
+import HotelPmsWidget from "@/components/HotelPmsWidget";
 import SEO from "@/components/SEO";
 
 const Catalog = () => {
@@ -22,7 +22,7 @@ const Catalog = () => {
           </div>
         </div>
         <div className="container-custom">
-          <RealtyCalendarWidget mode="full" />
+          <HotelPmsWidget />
         </div>
 
         {/* Cross-links Section */}
