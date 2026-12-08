@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import Layout from "@/components/layout/Layout";
 import SEO from "@/components/SEO";
-import RealtyCalendarWidget from "@/components/RealtyCalendarWidget";
+import HotelPmsWidget from "@/components/HotelPmsWidget";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { Play, ExternalLink, ChevronDown } from "lucide-react";
@@ -155,12 +155,12 @@ const Apartments = () => {
             </ul>
           </nav>
 
-          {/* RealtyCalendar Widget */}
+          {/* HotelPMS booking */}
           <section id="booking" className="mb-16">
             <h2 className="text-2xl font-serif font-semibold text-foreground mb-6 text-center">
               Забронировать апартаменты
             </h2>
-            <RealtyCalendarWidget mode="search" />
+            <HotelPmsWidget />
           </section>
 
           {/* Photo Gallery */}
